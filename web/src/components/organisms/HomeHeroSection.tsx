@@ -112,7 +112,7 @@ export default function HomeHeroSection({
   // Default SubInfoGroup items
   const defaultSubInfoItems: SubInfoGroupItem[] = [
     { label: 'Location:', value: 'Canton of Aargau, Switzerland' },
-    { label: 'Status:', value: 'Available for Work', showDot: true },
+    { label: 'Status:', value: 'Available for projects', showDot: true },
   ];
 
   // Combine subInfoItems with subInfoProps, with subInfoItems taking precedence
