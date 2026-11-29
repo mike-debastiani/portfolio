@@ -16,6 +16,7 @@ export default async function Header() {
       navItems={navItems}
       aboutImage={aboutData?.image}
       aboutSubInfoItems={aboutData?.subInfoItems}
+      aboutDescription={aboutData?.description}
       footerCtaTitle={aboutData?.footerCtaTitle}
       footerPrimaryButtonText={aboutData?.footerPrimaryButtonText}
       footerPrimaryButtonFileUrl={aboutData?.footerPrimaryButtonFileUrl}

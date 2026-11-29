@@ -23,6 +23,8 @@ export interface HeaderClientProps {
     alt: string;
   };
   aboutSubInfoItems?: SubInfoGroupItem[];
+  /** About description from Sanity (`about.supportingParagraph`), same text as on the About page. */
+  aboutDescription?: string;
   footerCtaTitle?: string;
   footerPrimaryButtonText?: string;
   footerPrimaryButtonFileUrl?: string;
@@ -62,18 +64,19 @@ function isExternalUrl(url: string): boolean {
   }
 }
 
+// Greeting and lead are intentionally hardcoded.
+// The description comes from Sanity (about.supportingParagraph) via `aboutDescription`.
 const quickInfoCopy = {
   greeting: 'Hello,',
   leading:
     "I’m Mike De Bastiani, a UX-focused Product Designer based in Switzerland. ",
-  description:
-    "Currently studying Digital Ideation at the Lucerne University of Applied Sciences and Arts, my work is driven by an interest in how products are shaped by constraints, user needs, and team decisions. I work best in structured, collaborative environments where problems are explored thoughtfully and solutions are built with care.",
 };
 
 export default function HeaderClient({
   navItems,
   aboutImage,
   aboutSubInfoItems,
+  aboutDescription,
   footerCtaTitle,
   footerPrimaryButtonText,
   footerPrimaryButtonFileUrl,
@@ -465,9 +468,11 @@ export default function HeaderClient({
                       {quickInfoCopy.leading}
                     </p>
                   </div>
-                  <p className="text-base leading-[1.5] font-normal text-primary-500 w-full">
-                    {quickInfoCopy.description}
-                  </p>
+                  {aboutDescription && (
+                    <p className="text-base leading-[1.5] font-normal text-primary-500 w-full">
+                      {aboutDescription}
+                    </p>
+                  )}
                   {!!aboutSubInfoItems?.length && (
                     <div className="mt-4 max-[475px]:mt-10 max-[480px]:mt-8 w-full">
                       <SubInfoGroup
