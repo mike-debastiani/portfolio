@@ -1,6 +1,7 @@
 import Container from '@/components/layout/Container'
 import Grid from '@/components/layout/Grid'
 import ScrollReveal from '@/components/atoms/ScrollReveal'
+import DeferredVideo from './DeferredVideo'
 import { stegaClean } from '@sanity/client/stega'
 import { getGridPlacementProps, type GridPlacement } from './gridPlacement'
 import { getBlockPaddingClasses, type BlockPadding } from './padding'
@@ -91,30 +92,24 @@ export default function VideoBlock({
 
     if (cleanVideoType === 'sanity' && sanityVideo?.asset?.url) {
       return (
-        <video
+        <DeferredVideo
           src={sanityVideo.asset.url}
-          controls
           autoPlay={cleanAutoplay}
           loop={cleanLoop}
           muted={shouldMuteForAutoplay}
-          playsInline
-          width={videoWidth > 0 ? videoWidth : undefined}
-          height={videoHeight > 0 ? videoHeight : undefined}
-          className="block h-auto w-full rounded-lg"
+          width={videoWidth}
+          height={videoHeight}
         />
       )
     }
 
     if (cleanVideoType === 'url' && videoUrl) {
       return (
-        <video
+        <DeferredVideo
           src={videoUrl}
-          controls
           autoPlay={cleanAutoplay}
           loop={cleanLoop}
           muted={shouldMuteForAutoplay}
-          playsInline
-          className="block h-auto w-full rounded-lg"
         />
       )
     }
