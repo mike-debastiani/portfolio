@@ -684,6 +684,20 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyData | 
           xl { pt, pb }
         },
         gridPlacement
+      },
+      _type == "codeEmbed" => {
+        title,
+        html,
+        css,
+        googleFontsUrl,
+        backgroundColor,
+        minHeight,
+        padding {
+          base { pt, pb },
+          md { pt, pb },
+          xl { pt, pb }
+        },
+        gridPlacement
       }
     }
   }`;
@@ -1780,6 +1794,20 @@ export async function getAboutData(): Promise<AboutData | null> {
           autoplay,
           loop,
           muted,
+          padding {
+            base { pt, pb },
+            md { pt, pb },
+            xl { pt, pb }
+          },
+          gridPlacement
+        },
+        _type == "codeEmbed" => {
+          title,
+          html,
+          css,
+          googleFontsUrl,
+          backgroundColor,
+          minHeight,
           padding {
             base { pt, pb },
             md { pt, pb },

@@ -186,6 +186,7 @@ export default defineType({
         defineArrayMember({ type: 'twoColumn' }),
         defineArrayMember({ type: 'twoColumnLayout' }),
         defineArrayMember({ type: 'video' }),
+        defineArrayMember({ type: 'codeEmbed' }),
       ],
       options: {
         insertMenu: {
