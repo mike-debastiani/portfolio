@@ -81,6 +81,7 @@ export default defineType({
           { title: 'Bento A (1 groß, 4 klein)', value: 'bento-a' },
           { title: 'Bento B (2 groß, 3 klein)', value: 'bento-b' },
           { title: 'Bento C (1 breit, 4 klein)', value: 'bento-c' },
+          { title: 'Bento D (3 oben, 2 breit unten)', value: 'bento-d' },
         ],
         layout: 'radio',
       },
