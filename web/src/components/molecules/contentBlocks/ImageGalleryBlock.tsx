@@ -142,8 +142,9 @@ export default function ImageGalleryBlock({
   }
 
   if (cleanLayout === 'bento') {
+    // Bento D matches the spacing of two consecutive full images (16px, 24px from xl).
     const rowClass =
-      cleanBentoLayout === 'bento-d' ? '' : 'md:auto-rows-[140px] xl:auto-rows-[160px]'
+      cleanBentoLayout === 'bento-d' ? 'xl:gap-6' : 'md:auto-rows-[140px] xl:auto-rows-[160px]'
 
     return (
       <section className={paddingClasses}>
