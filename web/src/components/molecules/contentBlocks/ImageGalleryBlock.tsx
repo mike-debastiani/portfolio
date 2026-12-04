@@ -47,12 +47,30 @@ const bentoPatterns: Record<string, string[]> = {
   ],
 }
 
+// Bento D: three images in a row, then two wider ones; repeats every five images.
+// Unlike A–C it uses aspect ratios instead of fixed row heights, so detailed
+// images such as sketches stay large enough to read.
+const bentoDPattern = [
+  { item: 'md:col-span-2', frame: 'md:aspect-[16/9]', sizes: '(min-width: 768px) 33vw, 100vw' },
+  { item: 'md:col-span-2', frame: 'md:aspect-[16/9]', sizes: '(min-width: 768px) 33vw, 100vw' },
+  { item: 'md:col-span-2', frame: 'md:aspect-[16/9]', sizes: '(min-width: 768px) 33vw, 100vw' },
+  { item: 'md:col-span-3', frame: 'md:aspect-[2/1]', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { item: 'md:col-span-3', frame: 'md:aspect-[2/1]', sizes: '(min-width: 768px) 50vw, 100vw' },
+]
+
 const defaultBentoClass = 'md:col-span-2 md:row-span-1'
 
-function getBentoItemClass(layout: string, index: number) {
+function getBentoItem(layout: string, index: number) {
+  if (layout === 'bento-d') {
+    const { item, frame, sizes } = bentoDPattern[index % bentoDPattern.length]
+    return { itemClass: item, frameClass: `aspect-video ${frame}`, sizes }
+  }
   const pattern = bentoPatterns[layout]
-  if (!pattern) return defaultBentoClass
-  return pattern[index] ?? defaultBentoClass
+  return {
+    itemClass: pattern?.[index] ?? defaultBentoClass,
+    frameClass: 'aspect-video md:aspect-auto md:h-full',
+    sizes: '(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw',
+  }
 }
 
 export default function ImageGalleryBlock({
@@ -124,12 +142,15 @@ export default function ImageGalleryBlock({
   }
 
   if (cleanLayout === 'bento') {
+    const rowClass =
+      cleanBentoLayout === 'bento-d' ? '' : 'md:auto-rows-[140px] xl:auto-rows-[160px]'
+
     return (
       <section className={paddingClasses}>
         <Container>
           <Grid>
             <div className={placementProps.className} style={placementProps.style}>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[140px] xl:auto-rows-[160px]">
+              <div className={`grid grid-cols-1 gap-4 md:grid-cols-6 ${rowClass}`}>
                 {images.map((item, index) => {
                   const imageUrl = item.image
                     ? urlForImage(item.image, {
@@ -141,22 +162,22 @@ export default function ImageGalleryBlock({
 
                   if (!imageUrl) return null
 
-                  const bentoClass = getBentoItemClass(cleanBentoLayout, index)
+                  const { itemClass, frameClass, sizes } = getBentoItem(cleanBentoLayout, index)
 
                   return (
                     <ScrollReveal
                       as="figure"
                       key={index}
-                      className={`w-full ${bentoClass}`}
+                      className={`w-full ${itemClass}`}
                       delay={index * 80}
                     >
-                      <div className="relative aspect-video w-full overflow-hidden rounded-lg md:aspect-auto md:h-full">
+                      <div className={`relative w-full overflow-hidden rounded-lg ${frameClass}`}>
                         <Image
                           src={imageUrl}
                           alt={item.alt || item.caption || `Gallery image ${index + 1}`}
                           fill
                           className="object-cover"
-                          sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          sizes={sizes}
                           quality={90}
                         />
                       </div>
