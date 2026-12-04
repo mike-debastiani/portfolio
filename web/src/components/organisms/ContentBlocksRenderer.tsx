@@ -1,5 +1,6 @@
 import {
   CardsBlock,
+  CodeEmbedBlock,
   FullImageBlock,
   ImageGalleryBlock,
   SectionBlock,
@@ -22,6 +23,7 @@ export type ContentBlock =
   | ({ _type: 'twoColumn' } & Parameters<typeof TwoColumnBlock>[0])
   | ({ _type: 'twoColumnLayout' } & Parameters<typeof TwoColumnLayoutBlock>[0])
   | ({ _type: 'video' } & Parameters<typeof VideoBlock>[0])
+  | ({ _type: 'codeEmbed' } & Parameters<typeof CodeEmbedBlock>[0])
 
 export interface ContentBlocksRendererProps {
   blocks?: ContentBlock[]
@@ -171,6 +173,19 @@ export default function ContentBlocksRenderer({
               </ScrollReveal>
             ) : (
               <VideoBlock key={key} {...block} />
+            )
+          case 'codeEmbed':
+            return isFirstBlock ? (
+              <ScrollReveal
+                key={key}
+                threshold={firstBlockRevealThreshold}
+                rootMargin={firstBlockRootMargin}
+                forceReveal={firstBlockAutoReveal}
+              >
+                <CodeEmbedBlock {...block} />
+              </ScrollReveal>
+            ) : (
+              <CodeEmbedBlock key={key} {...block} />
             )
           default:
             // TypeScript exhaustive check

@@ -1,6 +1,7 @@
 import fullImage from './fullImage'
 import imageGallery from './imageGallery'
 import cardsBlock from './cardsBlock'
+import codeEmbed from './codeEmbed'
 import sectionBlock from './sectionBlock'
 import sectionBlockAccordion from './sectionBlockAccordion'
 import sectionBlockBuildingView from './sectionBlockBuildingView'
@@ -18,6 +19,7 @@ export const contentBlocks = [
   fullImage,
   imageGallery,
   cardsBlock,
+  codeEmbed,
   sectionBlock,
   sectionBlockText,
   sectionBlockColumns,

@@ -74,6 +74,7 @@ export default defineType({
         { type: 'twoColumn' },
         { type: 'twoColumnLayout' },
         { type: 'video' },
+        { type: 'codeEmbed' },
       ],
       options: {
         insertMenu: {
