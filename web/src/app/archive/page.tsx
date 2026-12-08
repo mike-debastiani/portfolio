@@ -3,8 +3,10 @@ import FooterSection from '@/components/organisms/FooterSection';
 import ScrollReveal from '@/components/atoms/ScrollReveal';
 
 export const metadata: Metadata = {
-  title: 'Archive - Mike De Bastiani',
-  description: 'Projektarchiv von Mike De Bastiani - Übersicht aller Digital Product Design Projekte.',
+  title: 'Archive',
+  description: 'Project archive of Mike De Bastiani.',
+  // Placeholder page: keep it out of search results until it has real content.
+  robots: { index: false, follow: true },
 };
 
 export default function Archive() {

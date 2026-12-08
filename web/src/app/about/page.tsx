@@ -5,8 +5,10 @@ import ContentBlocksRenderer from '@/components/organisms/ContentBlocksRenderer'
 import { getAboutData } from '@/lib/sanity.queries';
 
 export const metadata: Metadata = {
-  title: 'About - Mike De Bastiani',
-  description: 'Lerne Mike De Bastiani kennen - Student und Digital Product Designer. Erfahre mehr über meine Skills, meinen Hintergrund und meinen Designprozess.',
+  title: 'About',
+  description:
+    'Get to know Mike De Bastiani, a UX Designer pursuing a Master’s in Human-Centered Digital Innovation: how he works, what he brings to a team, and the tools he uses.',
+  alternates: { canonical: '/about' },
 };
 
 // Disable caching to ensure draft documents are always fetched

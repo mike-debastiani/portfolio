@@ -5,8 +5,9 @@ import ScrollReveal from '@/components/atoms/ScrollReveal';
 import FooterSection from '@/components/organisms/FooterSection';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy & Legal Notice - Mike De Bastiani',
+  title: 'Privacy Policy & Legal Notice',
   description: 'Privacy policy and legal notice for mikedebastiani.ch.',
+  alternates: { canonical: '/legal' },
 };
 
 const LAST_UPDATED = 'December 2026';

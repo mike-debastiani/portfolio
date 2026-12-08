@@ -1,8 +1,16 @@
+import type { Metadata } from 'next';
 import { Container, Grid } from '@/components/layout';
 import ProjectArchiveHeader from '@/components/molecules/ProjectArchiveHeader';
 import ProjectArchive from '@/components/organisms/ProjectArchive';
 import FooterSection from '@/components/organisms/FooterSection';
 import { getLabProjects } from '@/lib/sanity.queries';
+
+export const metadata: Metadata = {
+  title: 'Lab Projects',
+  description:
+    'Lab projects by Mike De Bastiani: experimental work, side projects, and explorations beyond traditional UX boundaries.',
+  alternates: { canonical: '/lab-projects' },
+};
 
 // Disable caching to ensure draft documents are always fetched
 export const dynamic = 'force-dynamic';
