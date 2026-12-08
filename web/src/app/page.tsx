@@ -6,10 +6,12 @@ import WorkflowAtlasSection from '@/components/organisms/WorkflowAtlasSection';
 import TestimonialSection from '@/components/organisms/TestimonialSection';
 import FooterSection from '@/components/organisms/FooterSection';
 import { getWorkflowAtlasData, getSelectedProjects, getHomeData, getAboutData } from '@/lib/sanity.queries';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, getPersonJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Mike De Bastiani - Digital Product Designer',
-  description: 'Portfolio von Mike De Bastiani - Student und Digital Product Designer. Entdecke meine Projekte und meinen Designprozess.',
+  title: { absolute: DEFAULT_TITLE },
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: '/' },
 };
 
 // Disable caching to ensure draft documents are always fetched
@@ -26,6 +28,11 @@ export default async function Home() {
 
   return (
     <main>
+      {/* Structured data for search engines (not visible) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonJsonLd()) }}
+      />
       <Container>
         <HomeHeroSection 
           homeData={homeData}

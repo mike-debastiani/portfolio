@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Header } from '@/components/layout/Header';
 import ScrollLockReset from '@/components/layout/ScrollLockReset';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
 // Font A/B Tests:
@@ -19,20 +20,30 @@ const geistMono = Geist_Mono({
   weight: ['400', '500'],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mikedebastiani.ch';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'Mike De Bastiani - Digital Product Designer',
-  description: 'Portfolio von Mike De Bastiani - Student und Digital Product Designer',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s – ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: 'website',
+    siteName: SITE_NAME,
+    locale: 'en_US',
     images: [
       {
         url: '/icon.svg',
         width: 512,
         height: 512,
-        alt: 'Mike De Bastiani',
+        alt: SITE_NAME,
       },
     ],
   },

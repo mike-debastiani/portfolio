@@ -3,6 +3,7 @@ import { getCaseStudyBySlug, getProjectCategoryBySlug, getSuggestedProjectsByCat
 import { CaseStudyHeader, ContentBlocksRenderer, SuggestedCaseStudiesSection, WorkflowAtlasSection } from '@/components/organisms';
 import FooterSection from '@/components/organisms/FooterSection';
 import { notFound } from 'next/navigation';
+import { toMetaDescription } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -13,14 +14,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!caseStudyData) {
     return {
-      title: 'Project - Mike De Bastiani',
-      description: 'Projekt-Detailseite von Mike De Bastiani',
+      title: 'Project',
+      description: 'Case study by Mike De Bastiani.',
     };
   }
 
+  const title = caseStudyData.projectTitle || 'Project';
+
   return {
-    title: `${caseStudyData.projectTitle || 'Project'} - Mike De Bastiani`,
-    description: caseStudyData.projectDescription || caseStudyData.projectStatement || `Projekt-Detailseite: ${caseStudyData.projectTitle || 'Project'}`,
+    title,
+    description: toMetaDescription(
+      caseStudyData.projectDescription ||
+        caseStudyData.projectStatement ||
+        `${title}: case study by Mike De Bastiani.`
+    ),
+    alternates: { canonical: `/projects/${slug}` },
   };
 }
 

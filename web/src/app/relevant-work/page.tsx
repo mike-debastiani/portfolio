@@ -6,8 +6,10 @@ import FooterSection from '@/components/organisms/FooterSection';
 import { getRelevantWorkProjects } from '@/lib/sanity.queries';
 
 export const metadata: Metadata = {
-  title: 'User Experience Case Studies - Mike De Bastiani',
-  description: 'User Experience Case Studies von Mike De Bastiani. Entdecke, wie ich User Needs und Business Goals in digitale Erfahrungen transformiere.',
+  title: 'UX Case Studies',
+  description:
+    'UX case studies by Mike De Bastiani: how in-depth research and structured design turn complex problems into clear, usable digital products.',
+  alternates: { canonical: '/relevant-work' },
 };
 
 // Disable caching to ensure draft documents are always fetched
